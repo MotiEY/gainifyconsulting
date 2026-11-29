@@ -7,6 +7,16 @@ const phoneDigits = SITE.phone.replace('+', '');
 const waMessage = 'היי מוטי, ראיתי את הדף על AI with Intent ואשמח לתאם שיחה קצרה';
 const waUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(waMessage)}`;
 const description = 'יש בארגון הרבה AI. השאלה אם הוא מקדם את העסק. ליווי הנהלות בהטמעת AI: בדיקת מוכנות ארגונית, תעדוף ומדידה.';
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${SITE_URL}/ai/#service`,
+  name: 'ליווי הנהלות בהטמעת AI',
+  serviceType: 'ליווי עסקי',
+  description: description,
+  url: `${SITE_URL}/ai/`,
+  provider: { '@type': 'Organization', '@id': `${SITE_URL}/#business`, name: 'מוטי שדות – ייעוץ עסקי', url: `${SITE_URL}/` },
+};
 ---
 
 <BaseLayout
@@ -14,6 +24,9 @@ const description = 'יש בארגון הרבה AI. השאלה אם הוא מק�
   description={description}
   canonicalUrl={`${SITE_URL}/ai/`}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  </Fragment>
 <div class="ai">
 <div class="wrap">
   <div class="top"><a class="ai-tag en" href="#intent">AI with Intent™</a></div>

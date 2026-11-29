@@ -14,7 +14,7 @@ import { SITE } from '../config';
           <p>"יש פוטנציאל לצמיחה או כיוון חדש, אבל לא ברור מה נכון לעשות קודם."</p>
         </div>
       </div>
-      <p class="hero-promise">אני עוזר לבעלי עסקים וחברות שכבר בנו פעילות אמיתית להבין איפה נכון להתחיל כדי להוציא ממנה יותר.<br />הניסיון שלי בניהול מערכות מורכבות לימד אותי לחפש את הסיבה, לא את התסמין, ולהפוך את ההבנה להחלטות ולביצוע.</p>
+      <p class="hero-promise">אני עוזר לבעלי עסקים וחברות שכבר בנו פעילות אמיתית להבין איפה נכון להתחיל כדי להוציא ממנה יותר.<br />הניסיון שלי בניהול מערכות מורכבות לימד אותי לחפש את הסיבה, לא את התסמין, ולהפוך את ההבנה להחלטות ולביצוע.<br />יש לי גם עמוד לבעלי עסקים יצרניים: <a class="hero-inline-link" href="/production">ליווי עסקי ליצרנים</a>.</p>
       <div class="hero-actions">
         <a
           href={SITE.calUrl}
@@ -161,6 +161,15 @@ import { SITE } from '../config';
     color: var(--mid);
     margin-bottom: 36px;
   }
+
+  .hero-inline-link {
+    white-space: nowrap;
+    color: var(--bronze);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .hero-inline-link:hover { color: var(--bronze-d); }
 
   .hero-actions {
     display: flex;

@@ -9,6 +9,16 @@ const waUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(waMessage)
 
 const title = 'מוטי שדות · ייעוץ עסקי לעסקים יצרניים';
 const description = 'ליווי עסקי לבעלי עסקים יצרניים שרוצים לצמוח: רווחיות ותכנון, תפעול, מלאי ורכש, וטכנולוגיה ו־AI.';
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${SITE_URL}/production/#service`,
+  name: 'ליווי עסקי לעסקים יצרניים',
+  serviceType: 'ליווי עסקי',
+  description: description,
+  url: `${SITE_URL}/production/`,
+  provider: { '@type': 'Organization', '@id': `${SITE_URL}/#business`, name: 'מוטי שדות – ייעוץ עסקי', url: `${SITE_URL}/` },
+};
 ---
 
 <BaseLayout
@@ -23,6 +33,9 @@ const description = 'ליווי עסקי לבעלי עסקים יצרניים ש
   hidePhone
   homeLink
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  </Fragment>
 <div class="pr">
 <div class="pr-banner" style="background: var(--pr-banner); padding: 14px 24px"><p style="max-width: 1180px; margin: 0 auto; font-size: 18px; font-weight: 600; color: var(--pr-banner-ink)"><a class="pr-home" href="/">מוטי שדות</a> · לבעלי עסקים יצרניים שרוצים לצמוח</p></div>
 
