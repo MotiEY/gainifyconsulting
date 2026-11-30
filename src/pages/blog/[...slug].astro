@@ -339,6 +339,13 @@ const breadcrumbLd = {
     color: var(--mid);
   }
 
+  /* phones: let labels wrap and tighten the cells, so every column stays in view */
+  @media (max-width: 600px) {
+    .post-body :global(table) { font-size: 0.78em; }
+    .post-body :global(th),
+    .post-body :global(td) { padding: 8px 4px; white-space: normal; line-height: 1.45; }
+  }
+
   /* "מה כדאי לקרוא עכשיו?" is the last H2 + list in every article */
   .post-body :global(h2:last-of-type) {
     margin-top: 2.4em;

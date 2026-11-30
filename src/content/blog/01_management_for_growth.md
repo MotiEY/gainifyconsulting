@@ -3,7 +3,7 @@ title: "העסק גדל. עכשיו גם הניהול צריך לגדול אית
 seoTitle: "העסק גדל: איך בונים ניהול שמתאים לצמיחה"
 description: "העבודה גדלה וכל החלטה עדיין עוברת דרך ההנהלה? כך מזהים יכולת ניהול חסרה ובונים תהליך שאפשר להפעיל ולבדוק בעבודה אמיתית."
 date: 2026-09-09
-dateModified: 2026-11-29
+dateModified: 2026-11-30
 author: "מוטי שדות"
 slug: "management-for-business-growth"
 topics: ["business-growth", "technology-companies"]
@@ -73,4 +73,5 @@ draft: false
 
 - אם הידע והאישורים עדיין נשארים אצל בעל העסק: [איך מעבירים ידע מהבעלים לצוות](/blog/knowledge-in-business-owner-head/).
 - אם אתם מנהלים כמה פרויקטים ומגלים בעיות מאוחר: [איך בונים דוח פרויקטים שמוביל להחלטה](/blog/project-status-management-decisions/).
+- אם קשה לדעת איך ייראו השבועות הקרובים בחשבון: [תזרים מזומנים בעסק יצרני](/blog/bank-balance-available-cash/).
 - אם אתם עסק יצרני ורוצים להתחיל מהמספרים: [ליווי עסקי ליצרנים](/production/).
