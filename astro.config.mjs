@@ -1,12 +1,17 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { lastmodFor } from './scripts/lastmod.mjs';
 
 export default defineConfig({
   site: 'https://motisadot.com',
   integrations: [
     sitemap({
-      // link-only pages: shared by link, kept out of the sitemap (/90 campaign, /derech)
-      filter: (page) => !['/90/', '/derech/'].some((p) => page.endsWith(p)),
+      // /derech is shared by link only and kept out of the sitemap
+      filter: (page) => !page.endsWith('/derech/'),
+      serialize(item) {
+        const lastmod = lastmodFor(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
   ],
 });

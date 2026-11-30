@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="העמוד לא נמצא | מוטי שדות"
+  description="העמוד שחיפשתם לא נמצא באתר של מוטי שדות."
+  canonicalUrl="https://motisadot.com/404/"
+  noindex
+>
+  <section class="nf">
+    <div class="nf-inner">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1>העמוד הזה לא נמצא</h1>
+      <p>ייתכן שהקישור ישן או שהעמוד הועבר. אפשר להמשיך מכאן:</p>
+      <ul>
+        <li><a href="/">לדף הבית</a></li>
+        <li><a href="/production/">ליווי עסקי ליצרנים</a></li>
+        <li><a href="/ai/">ליווי הנהלות בהטמעת AI</a></li>
+        <li><a href="/blog/">לבלוג</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { padding: 120px 24px 96px; min-height: 60vh; }
+  .nf-inner { max-width: 620px; margin: 0 auto; text-align: center; }
+  .nf-code { font-family: 'Frank Ruhl Libre', serif; font-size: 56px; color: var(--bronze); line-height: 1; margin-bottom: 12px; }
+  .nf h1 { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(26px, 5vw, 36px); color: var(--text-h); margin-bottom: 14px; }
+  .nf ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 4px; }
+  .nf a { display: inline-block; min-height: 44px; padding: 10px 14px; color: var(--bronze); text-decoration: underline; text-underline-offset: 4px; }
+</style>

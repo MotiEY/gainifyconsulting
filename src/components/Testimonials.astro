@@ -50,6 +50,20 @@
       </div>
     </div>
 
+    <!-- Sofi: approved wording, quoted verbatim; do not edit without a new approval -->
+    <div class="testi-set testi-set-secondary testi-set-single reveal">
+      <div class="testi-anchors">
+        <div class="testi-anchor">
+          <p>"מוטי שיקף לנו דברים שלא ראינו. בעיקר שחסרה לנו תמונת המאקרו: לראות את כל הפרויקטים יחד, ולא כל פרויקט לבד. אחת התובנות שנשארו איתי היא שכולנו בעצם משחקים במשחק אחד, ולכל שחקן יש את הקלף שלו: הלקוח, המפתח, מנהל הפרויקט. עד היום אנחנו עובדים עם הרבה ממה שלמדנו ממנו, בניהול KPI ובתהליכים."</p>
+        </div>
+      </div>
+      <div class="testi-attr">
+        <span class="testi-name">אבירן כץ</span>
+        <span class="testi-sep">·</span>
+        <span class="testi-role">ראש מחלקת פיתוח, קואופרטיב סופי</span>
+      </div>
+    </div>
+
     <!-- Barak anchor quotes -->
     <div class="testi-set testi-set-secondary reveal">
       <div class="testi-anchors">
@@ -125,6 +139,7 @@
 
   .testi-attr {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     padding-inline-start: 4px;
@@ -152,6 +167,7 @@
   @media (min-width: 768px) {
     .testimonial-section { padding: 96px 40px; }
     .testi-anchors { grid-template-columns: repeat(3, 1fr); }
+    .testi-set-single .testi-anchors { grid-template-columns: minmax(0, 860px); }
   }
 
   @media (min-width: 1280px) {

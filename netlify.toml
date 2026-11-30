@@ -20,6 +20,14 @@
   status = 301
   force = true
 
+# the 90-day offer has expired; the page is parked in src/pages/_90.astro.
+# To bring it back: rename it to 90.astro and delete this redirect.
+[[redirects]]
+  from = "/90"
+  to = "/"
+  status = 302
+  force = true
+
 # the short "welcome" post was merged into the blog index
 [[redirects]]
   from = "/blog/welcome"

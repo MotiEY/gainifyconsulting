@@ -3,6 +3,7 @@ title: "רק אני יודע לתת את הצעת המחיר הזאת"
 seoTitle: "תהליכי עבודה בעסק: כשהידע עדיין אצל הבעלים"
 description: "העובד שואל שוב על הצעת מחיר? בדקו מה חסר לו: מידע, סמכות או ידע. תרגיל בחמש הצעות שיעזור לבנות דרך עבודה עם הצוות."
 date: 2026-09-08
+dateModified: 2026-11-29
 author: "מוטי שדות"
 slug: "knowledge-in-business-owner-head"
 topics: ["business-growth"]

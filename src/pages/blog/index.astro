@@ -10,6 +10,26 @@ const posts = allPosts.sort(
 
 const [leadPost, ...restPosts] = posts;
 
+const SITE_URL = 'https://motisadot.com';
+const description = 'מאמרים על ניהול עסק בצמיחה, תמחור ורווחיות, האצלת סמכויות, ניהול פרויקטים והטמעת AI. בכל מאמר דרך מעשית לבדיקה בעסק שלכם.';
+const blogLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${SITE_URL}/blog/#blog`,
+  name: 'הבלוג של מוטי שדות',
+  description,
+  url: `${SITE_URL}/blog/`,
+  inLanguage: 'he-IL',
+  author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'מוטי שדות' },
+  publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#business`, name: 'מוטי שדות – ייעוץ עסקי' },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: `${SITE_URL}/blog/${p.data.slug ?? p.id}/`,
+    datePublished: p.data.date.toISOString(),
+  })),
+};
+
 function dateStr(date: Date) {
   return date.toLocaleDateString('he-IL', { year: 'numeric', month: 'long' });
 }
@@ -28,9 +48,12 @@ function slugOf(post: (typeof posts)[number]) {
 
 <BaseLayout
   title="בלוג | מוטי שדות"
-  description="מחשבות על ניהול, אסטרטגיה ועסקים מבעד לעדשה של 26 שנות ניסיון"
+  description={description}
   canonicalUrl="https://motisadot.com/blog/"
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(blogLd)} />
+  </Fragment>
   <section class="blog-page">
     <div class="page-inner">
       <header class="blog-intro">
