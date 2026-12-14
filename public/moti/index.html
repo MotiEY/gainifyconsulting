@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מוטי שדות · נעים להכיר</title>
+<meta name="description" content="יועץ עסקי, מתמחה בעסקים יצרניים. במקום לקרוא עליי, נדבר.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Assistant:wght@400;500;600;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EAF0F7;font-family:Assistant,Arial,sans-serif;color:#13233A}
+a{color:#1F5FAE}a:hover{color:#13233A}
+p{margin:0}
+button,input{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #F2B33D!important;outline-offset:2px!important}
+#chat>*{scroll-margin-bottom:96px!important}
+.chatbg{background-color:#EAF0F7;background-image:radial-gradient(#D3DEEB 1px,transparent 1.2px);background-size:22px 22px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.b{align-self:flex-start;max-width:84%;background:#FFFFFF;border-radius:6px 22px 22px 22px;padding:13px 18px;font-size:18px;line-height:1.6;color:#13233A;box-shadow:0 1px 2px rgba(19,35,58,.10);text-wrap:pretty;animation:pop .35s ease-out}
+.me{align-self:flex-end;max-width:78%;margin-top:10px;background:#1F5FAE;color:#FFFFFF;border-radius:22px 6px 22px 22px;padding:12px 18px;font-size:17px;font-weight:600;line-height:1.45;animation:pop .25s ease-out}
+.gap{height:8px}
+.chip{box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;font-size:16px;font-weight:600;line-height:1.3;background:#FFFFFF;color:#1F5FAE;border:1.5px solid #B9CDE8;box-shadow:0 1px 0 #DDE5EF}
+.chip.meet{background:#1F5FAE;color:#FFFFFF;border-color:#1F5FAE}
+.chip.more{background:transparent;color:#36414D;border:1.5px dashed #A9B4C2;box-shadow:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://motisadot.com/moti/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://motisadot.com/moti/">
+<meta property="og:title" content="מוטי שדות · נעים להכיר">
+<meta property="og:description" content="יועץ עסקי, מתמחה בעסקים יצרניים. במקום לקרוא עליי, נדבר.">
+<meta property="og:locale" content="he_IL">
+<meta property="og:image" content="https://motisadot.com/brand/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PBRKS79GP2"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-PBRKS79GP2');</script>
+</head>
+<body>
+<div dir="rtl" class="chatbg" style="width:100%;min-height:100vh">
+<div style="max-width:720px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:rgba(255,255,255,.35)">
+<header style="background:#FFFFFF;border-bottom:1px solid #DDE5EF;padding:12px 18px;display:flex;align-items:center;gap:12px">
+<img src="/moti/moti-avatar.png" alt="" aria-hidden="true" style="flex-shrink:0;width:48px;height:48px;border-radius:50%;object-fit:cover;background:#E4ECF6">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-family:Fredoka,Assistant,sans-serif;font-weight:600;font-size:19px">מוטי שדות</span><span id="status" style="font-size:14px;color:#5B6672">יועץ עסקי, מתמחה בעסקים יצרניים</span></span>
+<a id="meetTop" data-loc="header" class="wa" href="#" target="_blank" rel="noopener" style="flex-shrink:0;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid #1F5FAE;border-radius:999px;padding:9px 16px">בואו נכיר</a>
+</header>
+<main id="chat" aria-live="polite" style="flex:1;padding:20px 16px 24px;display:flex;flex-direction:column;gap:8px"></main>
+<audio id="voice" src="/moti/moti-voice.m4a" preload="metadata"></audio>
+<div style="position:sticky;bottom:0;background:#F5F8FC;border-top:1px solid #DDE5EF;padding:10px 12px 14px;display:flex;align-items:center;gap:10px">
+<label for="ask" class="sr">שאלה משלכם למוטי</label>
+<input id="ask" placeholder="שאלה משלכם? כתבו כאן" style="flex:1;min-width:0;min-height:48px;box-sizing:border-box;background:#FFFFFF;border:1px solid #DDE5EF;border-radius:999px;padding:0 18px;font-size:16px;color:#13233A">
+<button id="send" aria-label="שליחה" style="all:unset;cursor:pointer;flex-shrink:0;width:48px;height:48px;border-radius:50%;background:#1F5FAE;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3 14 14M3 3l7 18 4-7 7-4Z"></path></svg></button>
+</div>
+</div>
+</div>
+<script>
+function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
+class DCLogic { constructor(props) { this.props = props || {}; } setState(o) { Object.assign(this.state, o); if (this.__render) this.__render(); } }
+function M2(t) { return { type: 'moti', text: t }; }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const M = (t) => ({ type: 'moti', text: t });
+    const Q = (from, t, sig) => ({ type: 'quote', from: from, text: t, sig: sig });
+    this.S = {
+      intro: [{ type: 'image' }, M('היי, אני מוטי.'), M('אני יועץ עסקי, מתמחה בעסקים יצרניים.'), M('מהיום הראשון, אני עובד איתכם על שני דברים. שתדעו בדיוק מה מרוויח אצלכם, ושהעסק ימשיך לרוץ ולגדול גם בלי שתהיו שם כל רגע.'), M('לפני זה, 26 שנה ניהלתי אנשים, תקציבים ופרויקטים באמדוקס.'), ...(this.wink() ? [M(this.wink())] : []), { type: 'video' }, M('במקום לספר לכם על עצמי, אני מעדיף לשאול. מה הכי מעסיק אתכם בעסק עכשיו?')],
+      doall: [M('מכיר את זה. כשהתחלתי לעבוד עם דור, בעל מפעל ייצור, הוא היה רוב היום על רצפת הייצור. גוזר בעצמו, עונה לכל שאלה.'), M('הוא ידע שזה לא לנהל, אבל לא ראה מי יחליף אותו. לא נתתי לו פתרון. ישבנו, הסתכלנו על כל האפשרויות, והוא הבין שהפתרון כבר אצלו.'), M('כבר בחודשים הראשונים נכנס עובד מקצועי למשבצת הכי קריטית בייצור. דור יצא מהייצור, והיום מנהל את העסק.'), Q('דור כתב לי', 'מה שהכי עוזר לי בפגישות עם מוטי זה שהן גורמות לי לחשוב ממבט על ולא מראייה של השוטף.', 'דור, בעלים של מפעל ייצור בצמיחה')],
+      profit: [M('ברק, בעל עסק לסדנאות זכוכית, עשה הרבה דברים במקביל: קורסים, סדנאות ומוצרים.'), M('ישבנו ועשינו סדר במספרים: הוצאות, הכנסות, כמה עולה שעת עבודה, ואיך לתמחר נכון כל דבר.'), Q('ברק כתב לי', 'מה באמת עולה לי כסף, איפה נשרף זמן, ומה צריך להיכנס לתמחור כדי שהעסק יהיה רווחי ולא רק פעיל.', 'ברק, בעלים של עסק לסדנאות זכוכית')],
+      grow: [M('לפני צעד גדול, אני בודק בשטח. ככה עבדתי גם באמדוקס.'), M('כשהחליטו להקים מרכז פיתוח מחוץ להודו, נבחרתי להוביל את זה. פגישות עם הרבה אנשים וארגונים, בדיקות כלכליות וגיאופוליטיות, ותחשיב רווח והפסד מלא. רק אז ההנהלה אישרה את וייטנאם.'), M('משם בנינו צוות של יותר ממאה אנשים, ופרויקטים התחילו לבקש לעבוד דווקא איתם.'), M('בעסק זה אותו דבר. לפני מפעל נוסף או קו חדש, קודם בונים את המספרים, ורק אז מחליטים.'), Q('', 'הגעתי למוטי כשהייתי עמוק בתוך הייצור רוב שעות היום... לא ראיתי איך מישהו יכול להחליף אותי במשבצת הכי מקצועית.', 'דור, בעלים של מפעל ייצור בצמיחה')],
+      ai: [M('אני בונה בעצמי מערכות עם כלי AI, כמעט כל יום. ככה אני יודע מה הם באמת עושים, ומה רק נשמע טוב.'), M('אבל בעסק, AI הוא לא הצעד הראשון. קודם עושים סדר בתהליכים. אחר כך מחפשים איפה כלי חכם באמת עוזר: לשפר את השירות ללקוח, למכור יותר בלי להוסיף אנשים, ולהקטין הוצאות.'), M('במפעל ריהוט, למשל, הגדרתי אילו דוחות בעל העסק צריך, והוא בנה אותם בעצמו במערכת שלו.'), Q('', 'עד היום אנחנו עובדים עם הרבה ממה שלמדנו ממנו, בניהול KPI ובתהליכים.', 'אבירן כץ, ראש מחלקת פיתוח, קואופרטיב סופי')],
+      work: [M('קודם מבינים יחד איפה העסק עומד היום, ולאן אתם רוצים להגיע. אחר כך בוחרים מה הכי חשוב להזיז עכשיו, ובונים תוכנית עם יעדים ברורים.'), M('ואז עובדים עליה יחד: מספרים, תהליכים, אנשים. אני לא מגיש דוח ונעלם, אני נשאר איתכם לאורך הדרך.'), M('בבית מלאכה לזכוכית עשינו סדר במספרים ובתמחור. במפעל ריהוט, בעל העסק יצא מרצפת הייצור, ומנהל היום עסק שנמצא בצמיחה מאסיבית. ובבית תוכנה קטן, בנינו לראשונה תמונה אחת של כל הפרויקטים יחד, מהסטטוס של כל פרויקט ועד הרווחיות שלו.'), M('ואני לא מגיע עם פתרון מוכן. בדרך כלל הפתרון כבר אצלכם. התפקיד שלי לעזור לכם לראות אותו.'), M('ואם בא לכם לקרוא על זה מסודר, עם כל הפרטים, כתבתי כאן:'), { type: 'link' }],
+      start: [M('קודם שיחת היכרות. מכירים, ואני מבין איפה העסק עומד ולאן אתם רוצים להגיע.'), M('אחר כך אבחון של כל העסק, מכל הכיוונים. אתם יוצאים ממנו עם תמונה ברורה, גם אם לא נמשיך.'), M('ואז מתחילים לעבוד. יעדים שקובעים בהתחלה, ובודקים לאורך הדרך. כמה זמן? תלוי בעסק ובמה שהוא צריך.')],
+      method: [M('אני עובד בשיטה שנקראת 7BRICKS. היא מסתכלת על עסק כמו על מבנה לגו: שבע לבנים, ואם אחת חלשה, הכול מתערער.'), { type: 'card', title: 'שבע הלבנים', rows: [{ k: '1', v: 'שיווק' }, { k: '2', v: 'מכירות ושימור לקוחות' }, { k: '3', v: 'תפעול' }, { k: '4', v: 'אנשים' }, { k: '5', v: 'כספים' }, { k: '6', v: 'ניהול ומנהיגות' }, { k: '7', v: 'פיתוח וחדשנות' }] }, M('באבחון עוברים על כל השבע. ככה רואים איפה העסק חזק ואיפה הוא חלש.'), M('והחלק שאני הכי אוהב: לראות איך לבנה אחת משפיעה על האחרות. בעיה במכירות מתגלה לפעמים בתפעול, ובעיה בתזרים מתחילה לפעמים במלאי.'), M('ומשם בונים תוכנית: איפה העסק היום, לאן רוצים להגיע, ומה הצעדים הראשונים.')],
+      hats: [{ type: 'art', text: 'בעל עסק הוא גם המנכ"ל, גם איש המכירות, גם הקניין, וגם זה שמכבה את האור בסוף היום.' }, M('אני מביא כמה כובעים משלי, כדי שלא תצטרכו לחבוש את כולם לבד. על איזה לספר?')],
+      hands: [M('אני לא רק מייעץ, אני גם עושה. אקסל, מצגות, דוחות, ומערכות שאני בונה בעצמי עם כלי AI.'), M('במפעל ריהוט, למשל, הגדרתי אילו דוחות בעל העסק צריך, והוא בנה אותם במערכת שלו. ובבית מלאכה לזכוכית ישבנו יחד על המספרים, שורה אחרי שורה.')],
+      curious: [M('בשמחה. קודם, בקצרה:'), { type: 'card', title: 'מוטי שדות, במקצוע', rows: [{ k: '26 שנה', v: 'באמדוקס, מהשטח ועד ההנהלה הבכירה' }, { k: 'ניהלתי מנהלים', v: 'ותקציבים, וישבתי בשולחן שבו מחליטים' }, { k: '3 יחידות', v: 'שהקמתי מאפס, ביניהן מרכז פיתוח בווייטנאם' }, { k: '8 שנים', v: 'בארה"ב, מול AT&T' }, { k: 'היום', v: 'יועץ עסקי, מתמחה בעסקים יצרניים' }] }, M('מספרים זה נחמד, אבל אנשים מכירים אותי דרך סיפורים.'), { type: 'art', text: 'בעל עסק הוא גם המנכ"ל, גם איש המכירות, גם הקניין, וגם זה שמכבה את האור בסוף היום.' }, M('אני מביא כמה כובעים משלי, כדי שלא תצטרכו לחבוש את כולם לבד. על איזה לספר?')],
+      personal: [{ type: 'card', title: 'מוטי שדות, מחוץ לעבודה', rows: [{ k: 'גר', v: 'באבן יהודה' }, { k: 'משפחה', v: 'נשוי, אבא לשלושה ילדים בוגרים' }, { k: 'ילדות', v: 'ראשון לציון' }, { k: 'אמריקה', v: 'שמונה שנים של רילוקיישן, עם כל המשפחה' }, { k: 'צבא', v: 'שירות קרבי בנח"ל' }, { k: 'ריצה', v: 'ריצות ארוכות. חצי מרתון בתל אביב, וגם ים המלח' }, { k: 'טבע', v: 'טיולים והליכות. המדבר בחורף, מכתש רמון, וסובב מון בלאן ברגל' }] }],
+      nights: [M('נכנסתי לתפקיד חדש באמדוקס. על הנייר הכול היה בסדר. כשנכנסתי לדוחות, גיליתי פער של כמיליון דולר בתקציב.'), M('מהר מאוד התחיל לחץ לפטר אנשים. היו לילות שלא ישנתי. ובבוקר, מול הצוות, הכול נראה בשליטה.'), M('לפני שמפטרים, רציתי להבין מאיפה הפער בא. בסוף מצאנו תקציב ממקורות אחרים, ואת רוב הפער סגרנו כשהאנשים היקרים עברו לעבוד על פרויקטים של לקוחות. ולא פיטרנו אף אחד.'), M('אני לא הולך לפתרון הכי קל רק כי הוא קל. וגם לא מחליט מתוך לחץ.')],
+      aroesti: [M('גדלתי על מכבי תל אביב. כולם זוכרים את מיקי ברקוביץ, הקלע. אני תמיד הסתכלתי על מוטי ארואסטי. זה שמשתטח על הפרקט בשביל כדור, ומוסר בדיוק ברגע הנכון כדי שברקוביץ יקלע.'), M('בעסק, בעל העסק הוא ברקוביץ. הוא בפרונט, הוא סוגר עסקאות, הוא קולע. אבל בלי מישהו שמשתטח על הפרקט ומוסר בזמן, גם הקלע הכי טוב נשאר לשחק לבד.'), M('אז מי הארואסטי אצלכם?')],
+      bigsmall: [M('באמדוקס ניהלתי פרויקטים ענקיים של חברות טלקום מכל העולם.'), M('כשהתחלנו למכור מוצר Network חדש, הקמתי קבוצה קטנה שתיתן לו פתרון. לקחתי את הכלים מהפרויקטים הגדולים, והתאמתי אותם לקבוצה של כמה אנשים.'), M('ככה אני עובד גם עם עסקים: מביא את הכלים של חברה גדולה, בגודל שמתאים לעסק שלכם.')],
+      people: [M('26 שנה ניהלתי אנשים, ובשנים האחרונות בעיקר מנהלים. למדתי שהתפקיד שלי הוא לא לעשות במקומם, אלא לתת להם מקום לגדול.'), M('עובד אחד עבר איתי לתפקיד חדש. אחר אמר לי שהוא לומד ממני משהו חדש כל יום.'), M('ומנהל שסירב לקדם אותי קידם אותי בסוף. כמה חודשים אחרי זה הוא אמר לי שהוא "אוכל את הכובע". לא עניתי לו.')],
+      dwh: [M('באמדוקס מכרו ללקוח שירות שעוד לא היה לנו. היה צריך לבנות אותו תוך כדי שכבר מספקים אותו, בלי לעצור ובלי תירוצים.'), M('משם יצא כלל שאני עובד לפיו עד היום: בכל רגע, הצוות שלי צריך להכיר את הנתונים ואת הכלים טוב יותר מהלקוח.')],
+      usa: [M('שמונה שנים גרנו בארה"ב, ושם גם נולד אחד הילדים שלנו. עבדתי מול AT&T, מחברות הטלקום הגדולות בעולם.'), M('זה היה בית הספר הכי טוב שהיה לי לניהול פרויקטים, ולהבין מה הלקוח באמת צריך.')],
+      says: [Q('', 'ייעוץ טוב מבעל מקצוע שאתה סומך עליו עוזר לך מאוד לקדם [דברים] ולהגיע ליעדים מהר יותר.', 'דור, בעלים של מפעל ייצור בצמיחה'), Q('', 'מוטי שיקף לנו דברים שלא ראינו. בעיקר שחסרה לנו תמונת המאקרו: לראות את כל הפרויקטים יחד, ולא כל פרויקט לבד.', 'אבירן כץ, ראש מחלקת פיתוח, קואופרטיב סופי'), Q('', 'מעבר לכלים ולמספרים, היה לי פשוט טוב לעבוד עם מוטי. השיחות היו בגובה העיניים, עם הרבה הקשבה, שאלות מדויקות וסדר במקומות שהיו מבולבלים.', 'ברק, בעלים של עסק לסדנאות זכוכית')],
+      meet: [M('זהו, עכשיו אתם מכירים אותי קצת. ואני סקרן להכיר אתכם.'), M('בפגישה הראשונה אני שואל הרבה, ומקשיב יותר. אתם יוצאים עם תמונה ברורה יותר של העסק שלכם, גם אם לא נמשיך.'), { type: 'cta' }],
+      ask_price: [M('מחיר אני נותן בשיחה, אחרי שאני מבין מה העסק צריך.')],
+      ask_time: [M('זה תלוי בעסק ובמה שהוא צריך. לפעמים חודש או חודשיים, לפעמים חצי שנה ויותר.')],
+      ask_money: [M('מספרים זה המקום שאני הכי אוהב להתחיל ממנו. רווחיות לכל מוצר, תמחור נכון, ותזרים שמחזיק את הצמיחה.')],
+      ask_size: [M('אני עובד עם עסקים של כמה עובדים ועד כ-100. חשוב לי פחות הגודל, ויותר שבעל העסק רוצה לצמוח.')],
+      ask_field: [M('אני מתמחה בעסקים יצרניים, מכל סוג ובכל גודל. ליוויתי גם חברת תוכנה וסטודיו יצירתי.'), M('כל עסק בנוי מאותן שבע לבנים. מה שמשתנה זה איפה הוא חזק ואיפה הוא חלש.')],
+      ask_need: [M('כדי לענות לכם ברצינות, אני צריך להבין קצת יותר על העסק. מה אתם עושים, איפה אתם היום, ולאן אתם רוצים להגיע.')],
+      ask_help: [M('קודם אני שואל ומבין איפה העסק עומד ולאן אתם רוצים להגיע. אחר כך בונים יחד תוכנית, ואני נשאר איתכם לאורך הדרך.')],
+      ask_who: [M('יועץ עסקי, מתמחה בעסקים יצרניים. לפני זה, 26 שנה באמדוקס: ניהלתי אנשים, תקציבים ופרויקטים ענקיים מול חברות טלקום מכל העולם.')],
+      ask_ai: [M('אני בונה בעצמי מערכות עם כלי AI. אבל בעסק, AI הוא לא הצעד הראשון. קודם סדר בתהליכים, ואז מחפשים איפה כלי חכם באמת חוסך כסף או זמן.')],
+      ask_method: [M('אני עובד בשיטת 7BRICKS. שבע לבנים שכל עסק בנוי מהן, מהשיווק ועד הכספים. באבחון עוברים על כולן ורואים איפה העסק חזק ואיפה הוא חלש.')],
+      ask_proof: [M('אצל דור, בעל מפעל ייצור, תוך כמה חודשים נכנס עובד מקצועי למשבצת הכי קריטית בייצור, ודור יצא מהייצור לנהל את העסק.')],
+      ask_where: [M('אני גר באבן יהודה. על איפה ואיך נפגשים, נסגור בשיחה.')],
+      ask_site: [M('יש לי גם דף מסודר, עם כל הפרטים על מה שאני עושה בעסקים יצרניים:'), { type: 'link' }],
+      ask_gen: [M('שאלה טובה. על זה אני מעדיף לענות לכם אישית.')],
+      aroYes: [M('מעולה, זה לא מובן מאליו. אז השאלה הבאה היא אם אתם נותנים לו לשחק.')],
+      aroMe: [M('אתם לא לבד. ככה זה אצל רוב בעלי העסקים שאני פוגש. בואו נחשוב יחד מי יכול למסור לכם, ומי יכול לפעמים לקלוע שלשה במקומכם.')],
+      aroUnsure: [M('זו בדיוק שאלה לקפה הראשון.')]
+    };
+    this.L = { doall: 'אני עושה כמעט הכול בעצמי', profit: 'מוכרים הרבה, ולא בטוחים כמה נשאר בסוף', grow: 'רוצים לגדול, ולא בטוחים אם זה הזמן', ai: 'שומעים על AI, ולא יודעים מאיפה להתחיל', curious: 'סתם רוצה להכיר אותך',
+      nights: 'מה עשית כשאמרו לך לפטר אנשים?', aroesti: 'מי זה ארואסטי?', bigsmall: 'איך עוברים מחברה ענקית לעסק קטן?', people: 'איך נותנים לאנשים לגדול?', dwh: 'מה עושים כשמכרו משהו שעוד לא קיים?', usa: 'מה למדת באמריקה?', says: 'מה אומרים עליך?', personal: 'ומי אתה מחוץ לעבודה?', work: 'ומה בעצם תעשה אצלי בעסק?', start: 'ואיך מתחילים?', method: 'איך אתה עובד? יש שיטה?', hats: 'מי אתה, מכל הכיוונים?', hands: 'איש של עשייה',
+      h_strat: 'האסטרטג', h_exec: 'המנהל הבכיר בחברה גדולה', h_num: 'איש של מספרים', h_mentor: 'המנטור', h_smb: 'היועץ לעסקים קטנים ובינוניים',
+      meet: 'בואו נכיר', aroYes: 'יש לי אחד', aroMe: 'אני. גם קלע וגם ארואסטי', aroUnsure: 'עוד לא ברור לי' };
+    this.T = { doall: 'לעשות הכול לבד', profit: 'רווחיות ותמחור', grow: 'צמיחה', ai: 'AI', nights: 'הפער בתקציב', aroesti: 'ארואסטי', bigsmall: 'מחברה גדולה לעסק קטן', people: 'לתת לאנשים לגדול', dwh: 'לבנות תוך כדי תנועה', usa: 'אמריקה', says: 'המלצות', work: 'איך אתה עובד', start: 'איך מתחילים', method: '7BRICKS', personal: 'מחוץ לעבודה', hands: 'עשייה' };
+    this.BIZ = ['doall', 'profit', 'grow', 'ai'];
+    this.HAT = { h_strat: 'grow', h_exec: 'bigsmall', h_num: 'nights', h_mentor: 'people', h_smb: 'work', hands: 'hands' };
+    this.HATS = ['h_strat', 'h_exec', 'h_num', 'h_mentor', 'personal'];
+    this.ME = ['aroesti', 'nights', 'personal', 'bigsmall', 'people', 'says'];
+    this.initial = () => ({ log: this.S.intro.slice(), visible: 1, used: {}, chips: ['doall', 'profit', 'grow', 'ai', 'curious'], met: false, interacted: false });
+    this.state = Object.assign(this.initial(), { draft: '', more: true });
+    this.endRef = (el) => { this.endEl = el; };
+    this.audioRef = (el) => { this.audioEl = el; };
+  }
+  wink() {
+    const d = new Date(), h = d.getHours() + d.getMinutes() / 60, day = d.getDay();
+    if (h >= 21.5 || h < 5) return 'קוראים את זה בשעה כזאת? אני כבר יודע עליכם משהו.';
+    if (day === 6 || (day === 5 && h >= 14)) return 'גם בסוף שבוע הראש בעסק? מכיר.';
+    if (h < 8) return 'עוד לפני שהיום התחיל, וכבר על העסק? מכיר.';
+    if (h < 18) return '';
+    return 'סוף יום, והראש עדיין בעסק? מכיר.';
+  }
+  togglePlay() {
+    const a = this.audioEl;
+    if (!a) return;
+    if (this.state.playing) { a.pause(); this.setState({ playing: false }); }
+    else { track('voice_play', {}); const p = a.play(); if (p && p.catch) p.catch(() => this.setState({ playing: false })); this.setState({ playing: true }); }
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => { if (this.state.visible < this.state.log.length) this.setState({ visible: this.state.visible + 1 }); }, 800);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  componentDidUpdate(pp, ps) {
+    if (this.state.interacted && ps.visible !== this.state.visible && this.endEl && this.endEl.scrollIntoView) this.endEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+  nextChips(key, used, met) {
+    if (key === 'aroesti') return ['aroYes', 'aroMe', 'aroUnsure'];
+    if (key === 'curious' || key === 'hats') return this.HATS.filter((k) => !used[k] && !used[this.HAT[k]]).slice(0, 7).concat(met ? [] : ['meet']);
+    const pinned = [];
+    if (used.work && !used.start) pinned.push('start');
+    ['work', 'method', 'hats', 'says'].forEach((k) => { if (!used[k]) pinned.push(k); });
+    const meFirst = this.ME.indexOf(key) > -1 || key.indexOf('aro') === 0 || key.indexOf('h_') === 0;
+    const order = meFirst ? this.ME.concat(this.BIZ) : this.BIZ.concat(this.ME);
+    const rest = order.filter((k) => !used[k] && pinned.indexOf(k) < 0);
+    const left = pinned.slice(0, 2).concat(rest).slice(0, 3);
+    const n = Object.keys(used).length;
+    return (met || n < 3) ? left : left.concat(['meet']);
+  }
+  waHref(q) {
+    const topics = Object.keys(this.state.used).map((k) => this.T[k]).filter(Boolean);
+    let t = 'היי מוטי, הגעתי מהדף שלך.';
+    if (q) t += ' שאלתי: ' + q + (/[.?!]$/.test(q) ? '' : '.');
+    if (topics.length) t += ' קראתי על: ' + topics.join(', ') + '.';
+    return 'https://wa.me/972525523021?text=' + encodeURIComponent(t);
+  }
+  ask() {
+    const q = (this.state.draft || '').trim();
+    if (!q) return;
+    const R = [
+      ['ask_site', /אתר|רשמי|לינק|קישור/],
+      ['ask_price', /מחיר|עולה|עלות|כמה זה|תשלום|תעריף/],
+      ['ask_time', /כמה זמן|משך|חודשים|כמה פגישות/],
+      ['ask_money', /תמחור|רווח|תזרים|כסף|הוצאות|מלאי/],
+      ['ask_size', /עובדים|בגודל|גודל|כמה אנשים|מחזור|קטן מדי|עסק קטן/],
+      ['ask_field', /תחום|ענף|עובד גם|עובד עם|נגרי|מזון|מאפי|טקסטיל|מתכת|דפוס|קוסמטיקה|תוכנה|חנות|מסעדה/],
+      ['ask_ai', /AI|ai|בינה|אוטומצי|צ'אט|GPT/],
+      ['ask_method', /שיטה|7BRICKS|בריקס|מתודולוגי/],
+      ['ask_proof', /תוצאות|המלצ|לקוחות|דוגמ|הצלח/],
+      ['ask_where', /איפה|אזור|מגיע|זום|פרונטלי/],
+      ['ask_need', /צריך|בעיה|פתרון|יש לי עסק|תקוע|לא מצליח/],
+      ['ask_help', /לעזור|עוזר|מה אתה עושה|איך זה עובד/],
+      ['ask_who', /מי אתה|ספר על עצמך|רקע|ניסיון שלך/]
+    ];
+    const hit = R.find((r) => r[1].test(q));
+    const key = hit ? hit[0] : 'ask_gen';
+    track('chat_question', { intent: key });
+    const tail = [M2('בואו נמשיך את השיחה, ואני אענה לכם אישית. השאלה שלכם כבר תחכה שם.'), { type: 'wa', href: this.waHref(q) }];
+    const log = this.state.log.concat([{ type: 'me', text: q }], this.S[key], tail);
+    this.setState({ log: log, visible: this.state.log.length + 1, draft: '', interacted: true, more: false, chips: this.nextChips(key, this.state.used, this.state.met) });
+  }
+  pick(key) {
+    track('chat_choice', { topic: key });
+    const base = this.HAT[key] || key;
+    const used = Object.assign({}, this.state.used, { [key]: true, [base]: true });
+    const met = this.state.met || key === 'meet';
+    const log = this.state.log.concat([{ type: 'me', text: this.L[key] }], this.S[base]);
+    this.setState({ log: log, visible: this.state.log.length + 1, used: used, met: met, chips: this.nextChips(base === key ? key : 'h_x', used, met), interacted: true, more: key === 'curious' || key === 'hats' });
+  }
+  renderVals() {
+    const st = this.state;
+    const vis = st.log.slice(0, st.visible);
+    const msgs = vis.map((m, i) => Object.assign({}, m, { first: m.type !== 'me' && (i === 0 || vis[i - 1].type === 'me'), isMoti: m.type === 'moti', isMe: m.type === 'me', isQuote: m.type === 'quote', isVideo: m.type === 'video', isCta: m.type === 'cta', isCard: m.type === 'card', isImage: m.type === 'image', isLink: m.type === 'link', isWa: m.type === 'wa', isArt: m.type === 'art', playing: !!st.playing, paused: !st.playing, playLabel: st.playing ? 'עצירת ההודעה הקולית' : 'השמעת הודעה קולית', play: () => this.togglePlay() }));
+    const base = 'all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 999px; font-size: 16px; font-weight: 600; line-height: 1.3; ';
+    const shown = (st.more || st.chips.length <= 3) ? st.chips : st.chips.filter((k) => k !== 'meet').slice(0, 2).concat(st.chips.indexOf('meet') > -1 ? ['meet'] : []).concat(['more']);
+    const chips = shown.map((k) => ({ label: k === 'more' ? 'עוד נושאים' : this.L[k], pick: k === 'more' ? () => this.setState({ more: true }) : () => this.pick(k), style: base + (k === 'meet' ? 'background: #1F5FAE; color: #FFFFFF;' : k === 'more' ? 'background: transparent; color: #36414D; border: 1.5px dashed #A9B4C2;' : 'background: #FFFFFF; color: #1F5FAE; border: 1.5px solid #B9CDE8; box-shadow: 0 1px 0 #DDE5EF;') }));
+    return { audioRef: this.audioRef, onEnded: () => this.setState({ playing: false }), meetHref: this.waHref(''), draft: st.draft, onDraft: (e) => this.setState({ draft: e.target.value }), onKey: (e) => { if (e.key === 'Enter') this.ask(); }, send: () => this.ask(), status: (st.visible < st.log.length) ? 'מקליד…' : 'יועץ עסקי, מתמחה בעסקים יצרניים', canRestart: st.interacted, restart: () => { if (this.audioEl) this.audioEl.pause(); this.setState(Object.assign(this.initial(), { draft: '', more: true, playing: false })); if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' }); }, msgs: msgs, typing: st.visible < st.log.length, showChips: st.visible >= st.log.length && chips.length > 0, chips: chips, endRef: this.endRef };
+  }
+}
+
+(function () {
+  const c = new Component({});
+  const chat = document.getElementById('chat'), status = document.getElementById('status'), input = document.getElementById('ask');
+  c.audioEl = document.getElementById('voice');
+  c.audioEl.addEventListener('ended', () => c.setState({ playing: false }));
+  c.audioEl.addEventListener('pause', () => c.setState({ playing: false }));
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const bare = (u) => u.split('?')[0];
+  const waBtn = (href, loc, label) => '<a class="wa" data-loc="' + loc + '" data-msg="' + esc(href.split('?text=')[1]) + '" href="' + esc(bare(href)) + '" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;align-items:center;background:#1F5FAE;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:17px;padding:13px 26px;border-radius:999px;box-shadow:0 6px 16px rgba(31,95,174,.28);animation:pop .35s ease-out">' + label + '</a>';
+  const bars = [6,12,18,9,22,14,8,16,24,11,7,15,20,10,6,13,19,9,14,8,17,22,12,7,10,16,9,6].map((h, i) => '<rect x="' + (i * 5) + '" y="' + ((26 - h) / 2) + '" width="3" height="' + h + '" rx="1.5" fill="#A9B4C2"></rect>').join('');
+  const art = '<svg role="img" aria-label="בעל עסק שחובש מגדל של כובעים" width="84" height="120" viewBox="0 0 100 142" fill="none" style="flex-shrink:0"><g transform="rotate(-6 50 30)"><path d="M41 38c-7 0-7-11 0-11 0-9 18-9 18 0 7 0 7 11 0 11Z" fill="#FFFFFF" stroke="#13233A" stroke-width="2.5" stroke-linejoin="round"></path><rect x="41" y="36" width="18" height="7" rx="1.5" fill="#FFFFFF" stroke="#13233A" stroke-width="2.5"></rect></g><g transform="rotate(5 50 55)"><rect x="40" y="44" width="20" height="20" rx="2" fill="#13233A"></rect><rect x="33" y="62" width="34" height="5" rx="2.5" fill="#13233A"></rect><rect x="40" y="57" width="20" height="3.5" fill="#F2B33D"></rect></g><g transform="rotate(-4 50 78)"><path d="M35 82c0-14 30-14 30 0Z" fill="#1F5FAE"></path><rect x="52" y="80" width="20" height="5" rx="2.5" fill="#1F5FAE"></rect></g><path d="M29 101c0-20 42-20 42 0Z" fill="#F2B33D" stroke="#13233A" stroke-width="2.5" stroke-linejoin="round"></path><rect x="25" y="99" width="50" height="6" rx="3" fill="#F2B33D" stroke="#13233A" stroke-width="2.5"></rect><path d="M50 84v15" stroke="#13233A" stroke-width="2.5"></path><circle cx="50" cy="121" r="17" fill="#FFE6CC" stroke="#13233A" stroke-width="2.5"></circle><circle cx="44" cy="119" r="1.8" fill="#13233A"></circle><circle cx="56" cy="119" r="1.8" fill="#13233A"></circle><path d="M44 127c3.5 3 8.5 3 12 0" stroke="#13233A" stroke-width="2.2" stroke-linecap="round"></path></svg>';
+  let lastVisible = 0, prevHtml = [], prevCount = 0;
+  function patch(h, count) {
+    const t = document.createElement('template'); t.innerHTML = h;
+    const next = Array.from(t.content.children), html = next.map((n) => n.outerHTML);
+    next.forEach((n, i) => {
+      const old = chat.children[i];
+      if (old && prevHtml[i] === html[i]) return;
+      if (i < prevCount && i < count) n.style.animation = 'none';
+      const refocus = old && old.querySelector('.play') && old.contains(document.activeElement);
+      if (old) chat.replaceChild(n, old); else chat.appendChild(n);
+      if (refocus && n.querySelector('.play')) n.querySelector('.play').focus();
+    });
+    while (chat.children.length > next.length) chat.lastElementChild.remove();
+    prevHtml = html; prevCount = count;
+  }
+  function render() {
+    const v = c.renderVals();
+    status.textContent = v.status;
+    document.querySelectorAll('#meetTop').forEach((a) => { a.setAttribute('href', bare(v.meetHref)); a.waUrl = v.meetHref; });
+    let h = '';
+    v.msgs.forEach((m) => {
+      if (m.first) h += '<div class="gap"></div>';
+      if (m.isMe) h += '<div class="me">' + esc(m.text) + '</div>';
+      else if (m.isMoti) h += '<div class="b">' + esc(m.text) + '</div>';
+      else if (m.isImage) h += '<div class="b" style="width:240px;max-width:70%;padding:6px"><img src="/moti/moti-chat-photo.jpg" alt="מוטי שדות" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px"></div>';
+      else if (m.isVideo) h += '<div class="b" style="width:300px;padding:10px 14px;display:flex;align-items:center;gap:12px"><button class="play" aria-label="' + esc(m.playLabel) + '" style="all:unset;cursor:pointer;flex-shrink:0;width:44px;height:44px;border-radius:50%;background:#1F5FAE;display:flex;align-items:center;justify-content:center">' + (m.playing ? '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><rect x="4" y="3" width="3.5" height="12" rx="1" fill="#FFFFFF"></rect><rect x="10.5" y="3" width="3.5" height="12" rx="1" fill="#FFFFFF"></rect></svg>' : '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3 L15 9 L5 15 Z" fill="#FFFFFF"></path></svg>') + '</button><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><svg aria-hidden="true" width="100%" height="26" viewBox="0 0 140 26" preserveAspectRatio="none">' + bars + '</svg><span style="font-size:13px;color:#5B6672">הודעה קולית, 0:22</span></div><img src="/moti/moti-avatar.png" alt="" aria-hidden="true" style="flex-shrink:0;width:36px;height:36px;border-radius:50%;object-fit:cover"></div>';
+      else if (m.isArt) h += '<div class="b" style="padding:12px 16px;display:flex;align-items:center;gap:14px">' + art + '<div>' + esc(m.text) + '</div></div>';
+      else if (m.isQuote) h += '<figure class="b" style="margin:0;padding:8px 8px 12px"><div style="display:flex;align-items:center;gap:6px;padding:2px 8px 6px;font-size:13px;font-style:italic;color:#5B6672"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B6672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11Z"></path></svg>הועבר</div><div style="background:#EEF3F9;border-inline-start:4px solid #1F5FAE;border-radius:10px;padding:10px 14px"><figcaption style="font-size:14px;font-weight:700;color:#1F5FAE;margin-bottom:4px">' + esc(m.sig) + '</figcaption><blockquote style="margin:0;font-size:17px;line-height:1.6">' + esc(m.text) + '</blockquote></div></figure>';
+      else if (m.isCard) h += '<div class="b"><div style="font-weight:700;margin-bottom:6px">' + esc(m.title) + '</div>' + m.rows.map((r) => '<div><b>' + esc(r.k) + '</b> ' + esc(r.v) + '</div>').join('') + '</div>';
+      else if (m.isLink) h += '<a href="https://motisadot.com/production" style="align-self:flex-start;width:320px;max-width:84%;text-decoration:none;color:#13233A;background:#FFFFFF;border-radius:6px 22px 22px 22px;padding:6px;box-shadow:0 1px 2px rgba(19,35,58,.10);animation:pop .35s ease-out"><span style="display:block;background:#EEF3F9;border-radius:16px;padding:12px 14px"><span style="display:block;font-weight:700;font-size:16px">מוטי שדות · ייעוץ עסקי לעסקים יצרניים</span><span style="display:block;margin-top:4px;font-size:14px;color:#5B6672">motisadot.com/production</span></span></a>';
+      else if (m.isWa) h += waBtn(m.href, 'answer', 'להמשיך את השיחה איתי');
+      else if (m.isCta) h += '<div style="align-self:flex-start;display:flex;flex-direction:column;gap:10px;padding:8px 4px">' + waBtn(v.meetHref, 'closing', 'בואו נכיר') + '<div style="font-family:\'Amatic SC\',cursive;font-size:52px;line-height:1">מוטי</div></div>';
+    });
+    if (v.typing) h += '<div aria-label="מוטי מקליד" class="b" style="margin-top:8px;padding:16px 20px;display:flex;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#1F5FAE;animation:blink 1.2s infinite"></span><span style="width:8px;height:8px;border-radius:50%;background:#1F5FAE;animation:blink 1.2s .2s infinite"></span><span style="width:8px;height:8px;border-radius:50%;background:#1F5FAE;animation:blink 1.2s .4s infinite"></span></div>';
+    if (v.showChips) h += '<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px;animation:pop .35s ease-out">' + v.chips.map((ch, i) => '<button class="chip' + (ch.style.indexOf('#1F5FAE; color: #FFFFFF') > -1 ? ' meet' : ch.style.indexOf('dashed') > -1 ? ' more' : '') + '" data-i="' + i + '">' + esc(ch.label) + '</button>').join('') + '</div>';
+    if (v.canRestart) h += '<button class="restart" style="all:unset;cursor:pointer;align-self:center;margin-top:18px;min-height:44px;font-size:15px;font-weight:600;color:#5B6672;text-decoration:underline">להתחיל את השיחה מחדש</button>';
+    patch(h, v.msgs.reduce((n, m) => n + (m.first ? 2 : 1), 0));
+    chat.querySelectorAll('.chip').forEach((b) => { b.onclick = () => v.chips[+b.dataset.i].pick(); });
+    chat.querySelectorAll('.play').forEach((b) => { b.onclick = () => c.togglePlay(); });
+    chat.querySelectorAll('.restart').forEach((b) => { b.onclick = v.restart; });
+    if (c.state.interacted && c.state.visible !== lastVisible) chat.lastElementChild && chat.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    lastVisible = c.state.visible;
+  }
+  c.__render = render;
+  document.addEventListener('click', (e) => { const a = e.target.closest('a.wa'); if (!a) return; track('whatsapp_click', { location: a.dataset.loc || 'chat' }); e.preventDefault(); window.open(a.waUrl || a.href + '?text=' + a.dataset.msg, '_blank', 'noopener'); }, true);
+  const send = () => { c.state.draft = input.value; c.ask(); input.value = ''; };
+  document.getElementById('send').addEventListener('click', send);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+  render();
+  c.componentDidMount();
+})();
+</script>
+</body>
+</html>

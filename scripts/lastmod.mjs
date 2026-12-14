@@ -41,5 +41,6 @@ export function lastmodFor(pathname) {
     const dates = [gitDate(['src/pages/blog/index.astro']), ...articles.values()].filter(Boolean).sort();
     return dates.at(-1);
   }
+  if (path === 'moti') return gitDate(['public/moti/index.html']) || undefined;
   return gitDate(path === '' ? homeFiles() : [`src/pages/${path}.astro`]) || undefined;
 }
