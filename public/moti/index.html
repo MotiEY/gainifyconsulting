@@ -21,6 +21,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #F2B3
 .b{align-self:flex-start;max-width:84%;background:#FFFFFF;border-radius:6px 22px 22px 22px;padding:13px 18px;font-size:18px;line-height:1.6;color:#13233A;box-shadow:0 1px 2px rgba(19,35,58,.10);text-wrap:pretty;animation:pop .35s ease-out}
 .me{align-self:flex-end;max-width:78%;margin-top:10px;background:#1F5FAE;color:#FFFFFF;border-radius:22px 6px 22px 22px;padding:12px 18px;font-size:17px;font-weight:600;line-height:1.45;animation:pop .25s ease-out}
 .gap{height:8px}
+.back{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:4px 20px;background:#F5F8FC;border-bottom:1px solid #DDE5EF;padding:0 12px}
+.back a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.back a:hover{text-decoration:underline}
 .chip{box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;font-size:16px;font-weight:600;line-height:1.3;background:#FFFFFF;color:#1F5FAE;border:1.5px solid #B9CDE8;box-shadow:0 1px 0 #DDE5EF}
 .chip.meet{background:#1F5FAE;color:#FFFFFF;border-color:#1F5FAE}
 .chip.more{background:transparent;color:#36414D;border:1.5px dashed #A9B4C2;box-shadow:none}
@@ -46,6 +49,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #F2B3
 <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-family:Fredoka,Assistant,sans-serif;font-weight:600;font-size:19px">מוטי שדות</span><span id="status" style="font-size:14px;color:#5B6672">יועץ עסקי, מתמחה בעסקים יצרניים</span></span>
 <a id="meetTop" data-loc="header" class="wa" href="#" target="_blank" rel="noopener" style="flex-shrink:0;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid #1F5FAE;border-radius:999px;padding:9px 16px">בואו נכיר</a>
 </header>
+<nav class="back" aria-label="לשאר האתר"><a href="/">האתר הראשי</a><a href="/production/">עסקים יצרניים</a><a href="/ai/">הטמעת AI</a></nav>
 <main id="chat" aria-live="polite" style="flex:1;padding:20px 16px 24px;display:flex;flex-direction:column;gap:8px"></main>
 <audio id="voice" src="/moti/moti-voice.m4a" preload="metadata"></audio>
 <div style="position:sticky;bottom:0;background:#F5F8FC;border-top:1px solid #DDE5EF;padding:10px 12px 14px;display:flex;align-items:center;gap:10px">
