@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageStrip from '../components/PageStrip.astro';
 import { SITE } from '../config';
 
 const SITE_URL = 'https://motisadot.com';
@@ -47,6 +48,7 @@ const breadcrumbLd = {
   </Fragment>
 <div class="pr">
 <div class="pr-banner" style="background: var(--pr-banner); padding: 14px 24px"><p style="max-width: 1180px; margin: 0 auto; font-size: 18px; font-weight: 600; color: var(--pr-banner-ink)"><a class="pr-home" href="/">מוטי שדות</a> · לבעלי עסקים יצרניים שרוצים לצמוח</p></div>
+<PageStrip sticky />
 
 <section style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
@@ -200,6 +202,7 @@ const breadcrumbLd = {
   --pr-bg:#FBFAF7; --pr-ink:#13233A; --pr-text:#36414D; --pr-blue:#1F5FAE; --pr-blue-h:#174C8C; --pr-blue-d:#1A4E8F;
   --pr-band:#EEF2F6; --pr-line:#E3E8EC; --pr-on-blue:#FFFFFF; --pr-bar:rgba(251,250,247,0.96); --pr-card:#FFFFFF;
   --pr-banner:#13233A; --pr-banner-ink:#FFFFFF;
+  --strip-bg:var(--pr-band); --strip-line:var(--pr-line); --strip-ink:var(--pr-blue);
   direction:rtl; font-family:'Assistant',system-ui,sans-serif; color:var(--pr-ink); background:var(--pr-bg); line-height:1.65;
 }
 html.a11y-high-contrast .pr{

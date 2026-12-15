@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageStrip from '../components/PageStrip.astro';
 import { SITE } from '../config';
 
 const SITE_URL = 'https://motisadot.com';
@@ -37,6 +38,7 @@ const breadcrumbLd = {
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
   </Fragment>
 <div class="ai">
+<PageStrip />
 <div class="wrap">
   <div class="top"><a class="ai-tag en" href="#intent">AI with Intent™</a></div>
 
@@ -277,6 +279,7 @@ const breadcrumbLd = {
 
 <style>
 .ai{
+  --strip-bg:var(--cream-2); --strip-line:var(--line); --strip-ink:var(--bronze-d,var(--dark)); padding-top:60px;
   --bg:var(--cream); --surface:var(--cream-2); --surface-2:var(--cream-4); --ink:var(--dark); --body:var(--dark);
   --tint:var(--bronze-l);
   --band:var(--darkest); --band-ink:var(--cream-dk); --band-mid:var(--mid-dk); --band-line:rgba(246,239,225,.14);
@@ -296,7 +299,7 @@ a{color:inherit}
 a:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:6px}
 
 /* top bar */
-.top{display:flex;justify-content:flex-start;align-items:center;padding-block:84px 18px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:flex-start;align-items:center;padding-block:24px 18px;border-bottom:1px solid var(--line)}
 .top .ai-tag{font-size:13px;color:var(--mid);border:1px solid var(--line-mid);border-radius:var(--r-btn);padding:4px 12px;text-decoration:none;transition:color .15s,border-color .15s}
 .top .ai-tag:hover{color:var(--bronze);border-color:var(--bronze)}
 #intent,#pulse{scroll-margin-top:84px}
