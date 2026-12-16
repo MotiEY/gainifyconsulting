@@ -1,7 +1,8 @@
 ---
 // slim row of links between the stand-alone pages (same row as in public/moti/index.html)
-interface Props { sticky?: boolean }
-const { sticky = false } = Astro.props;
+// phoneOnly: for pages with the regular menu, which is already open from 768px up
+interface Props { sticky?: boolean; phoneOnly?: boolean }
+const { sticky = false, phoneOnly = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   ['/', 'האתר הראשי'],
@@ -11,13 +12,14 @@ const links = [
 ].filter(([href]) => href !== `${path}/`);
 ---
 
-<nav class:list={['strip', { sticky }]} aria-label="עמודים נוספים">
+<nav class:list={['strip', { sticky, 'phone-only': phoneOnly }]} aria-label="עמודים נוספים">
   {links.map(([href, label]) => <a href={href}>{label}</a>)}
 </nav>
 
 <style>
   .strip{display:flex;justify-content:center;gap:4px 20px;padding:0 12px;background:var(--strip-bg);border-bottom:1px solid var(--strip-line)}
   .strip.sticky{position:sticky;top:0;z-index:9}
+  @media (min-width:768px){.strip.phone-only{display:none}}
   .strip a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-family:'Assistant',sans-serif;font-size:15px;font-weight:600;color:var(--strip-ink);text-decoration:none;white-space:nowrap}
   .strip a:hover{text-decoration:underline}
   .strip a:focus-visible{outline:2px solid var(--strip-ink);outline-offset:-2px;border-radius:8px}
